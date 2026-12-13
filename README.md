@@ -2,7 +2,9 @@
 
 Voltix is a small electronics shopping website that I made using React. You can look at products, add them to the cart, save them in a wishlist, sign up, log in and place an order. There is no backend of its own, so accounts, cart and orders are saved in the browser.
 
-Name: Amarinder Singh, Yashkaran Singh, Arnav Sharma
+Name: Amarinder Singh
+      Yashkaran Singh
+      Arnav Sharma
 Course: B.E. Computer Science Engineering, Chitkara University
 Subject: Front End Engineering
 
