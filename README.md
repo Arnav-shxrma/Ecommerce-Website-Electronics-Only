@@ -1,97 +1,254 @@
-# Voltix
+# Voltix – Electronics Shopping Website
 
-Voltix is a small electronics shopping website that I made using React. You can look at products, add them to the cart, save them in a wishlist, sign up, log in and place an order. There is no backend of its own, so accounts, cart and orders are saved in the browser.
+Voltix is a front-end electronics shopping website built using React as part of our Front End Engineering course. It provides a simple e-commerce experience where users can browse electronics, explore product details, add items to their cart, manage a wishlist, create an account, and place demo orders.
 
-Name: Amarinder Singh
-      Yashkaran Singh
-      Arnav Sharma
-Course: B.E. Computer Science Engineering, Chitkara University
-Subject: Front End Engineering
+The project focuses on implementing real-world e-commerce features using React, reusable components, React Hooks, browser storage, and REST APIs.
 
-## What you can do on the website
+## Project Team
 
-- See trending products and a deal timer on the home page
-- Search and filter products by category, brand, price and rating
-- Open a product to see its photos, specs and reviews
-- Check delivery date by entering a pincode
-- Add items to the cart and use a promo code
-- Make an account and log in
-- Place an order (it is only a demo, no real payment)
-- Ask the chatbot for help, like order tracking or shipping info
+**Team Members:**
+- Amarinder Singh
+- Yashkaran Singh
+- Arnav Sharma
 
-## What I used in this project
+**Course:** B.E. Computer Science Engineering  
+**University:** Chitkara University  
+**Subject:** Front End Engineering
 
-- React (useState, useEffect, useContext, useRef, useMemo, useCallback, lazy and Suspense)
-- React Router for the pages
-- Vite to run the project
-- localStorage to save the cart, wishlist, users and orders
-- `fetch` with async/await for the product catalogue and the pincode REST API
-- Promises to copy how a server works (payment and stock check)
-- Vitest and React Testing Library for tests
-- An images array for every product, so the product page can show many photos
+## Features
 
-## How to run it
+### Shopping Experience
+- Browse trending products and explore deals on the homepage.
+- View a deal countdown timer.
+- Search and filter products by category, brand, price, and rating.
+- View detailed product information, including multiple images, specifications, and reviews.
+- Check delivery availability using a pincode.
 
-First install Node.js, then open the project folder in the terminal and type:
+### Cart & Checkout
+- Add and remove products from the shopping cart.
+- Save products to a wishlist.
+- Apply promotional codes at checkout.
+- Check delivery information.
+- Place demo orders without making real payments.
 
+### User Account
+- Create a new account.
+- Log in using saved account details.
+- Maintain cart, wishlist, and order information using browser storage.
+
+### Chatbot
+- An integrated chatbot to help users with common questions.
+- Provides information about shipping, order tracking, and other basic queries.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React | Building the user interface |
+| React Router | Navigation and routing |
+| Vite | Development server and build tool |
+| JavaScript | Application logic |
+| HTML & CSS | Structure and styling |
+| localStorage | Saving cart, wishlist, users, and orders |
+| REST API | Fetching product and pincode information |
+| Vitest | Unit testing |
+| React Testing Library | Component testing |
+
+### React Concepts Implemented
+
+The project uses several React Hooks and concepts:
+
+- `useState` – Managing component state.
+- `useEffect` – Handling side effects and API calls.
+- `useContext` – Sharing global application state.
+- `useRef` – Maintaining references to DOM elements.
+- `useMemo` – Optimizing expensive calculations.
+- `useCallback` – Memoizing functions.
+- `React.lazy` – Lazy loading components.
+- `Suspense` – Handling lazy-loaded components.
+
+Other concepts include asynchronous JavaScript, Promises, `async/await`, reusable components, conditional rendering, and state management.
+
+## Project Structure
+
+```text
+Voltix/
+│
+├── public/
+│   ├── images/                  # Product images
+│   └── api/
+│       └── products.json        # Product catalogue
+│
+├── src/
+│   ├── pages/                   # Application pages
+│   ├── components/              # Reusable UI components
+│   ├── context/
+│   │   └── StoreContext.jsx     # Global application state
+│   │
+│   ├── lib/
+│   │   ├── api.js               # API requests
+│   │   ├── helpers.js           # Helper functions and localStorage
+│   │   ├── server.js            # Simulated server using Promises
+│   │   └── chatbot.js           # Chatbot responses
+│   │
+│   └── __tests__/               # Application tests
+│
+├── .github/
+│   └── workflows/
+│       └── deploy.yml           # GitHub Actions deployment
+│
+├── package.json
+└── README.md
 ```
+
+## Getting Started
+
+Follow these steps to run Voltix locally.
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone <repository-url>
+```
+
+**2. Navigate to the project folder**
+
+```bash
+cd Voltix
+```
+
+**3. Install dependencies**
+
+```bash
 npm install
+```
+
+**4. Start the development server**
+
+```bash
 npm run dev
 ```
 
-After that open the link that comes in the terminal. It is usually http://localhost:5173
+Open the local URL displayed in your terminal. By default, Vite usually runs at:
 
-To make the final build:
-
+```text
+http://localhost:5173
 ```
+
+### Production Build
+
+To create an optimized production build:
+
+```bash
 npm run build
 ```
 
-## Folders
+## APIs Used
 
-- `public/images` - all the product photos
-- `src/pages` - Home, Shop, Product, Cart and Login/Signup pages
-- `src/components` - Header, Footer, ProductCard, Checkout, Chatbot and others
-- `src/context/StoreContext.jsx` - cart, wishlist and user data shared with all pages
-- `public/api/products.json` - the list of all products
-- `src/lib/api.js` - all network requests
-- `src/__tests__` - the tests
-- `src/lib/helpers.js` - small helper functions and localStorage code
-- `src/lib/server.js` - the fake server code that uses Promises
-- `src/lib/chatbot.js` - the replies of the chatbot
+Voltix uses the following APIs to provide dynamic functionality.
 
-## APIs used
-
-| Request | Used for |
+| Request | Purpose |
 |---|---|
-| `GET api/products.json` | product catalogue (loading, empty, error and retry states) |
-| `GET https://api.postalpincode.in/pincode/{pin}` | delivery check, and city and state autofill at checkout |
+| `GET /api/products.json` | Loads the product catalogue, including loading, empty, error, and retry states. |
+| `GET https://api.postalpincode.in/pincode/{pin}` | Checks delivery availability and automatically fills city and state information during checkout. |
 
-## Tests
+The product catalogue is stored locally in a JSON file, while the pincode API is used to retrieve location information.
 
-```
+## Testing
+
+The project uses Vitest and React Testing Library for testing.
+
+To run the test suite:
+
+```bash
 npm test
 ```
 
+Tests help verify application functionality and ensure that important components and features work as expected.
+
 ## Deployment
 
-Every push to `main` runs the tests, builds the app and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). In the repository, set **Settings > Pages > Source** to **GitHub Actions** once.
+The project is configured for automatic deployment using GitHub Actions.
 
-## Promo codes
+The workflow is located at:
 
-- `VOLTIX10` gives 10% off
-- `WELCOME500` gives 500 rupees off on orders above 5000
-- `FREESHIP` gives free shipping
+```text
+.github/workflows/deploy.yml
+```
 
-Shipping is free above 1999 rupees, otherwise it is 99 rupees.
+Whenever changes are pushed to the `main` branch, GitHub Actions automatically:
 
-## Adding a new product
+1. Runs the project tests.
+2. Builds the application.
+3. Deploys the production build to GitHub Pages.
 
-1. Put the photo inside `public/images`
-2. Open `public/api/products.json` and copy any one product
-3. Change the id, name, price, stock and other details
-4. Write the photo name in the `images` list
+To enable deployment, open your repository settings:
 
-## Note
+**Settings → Pages → Build and deployment → Source → GitHub Actions**
 
-This is a college project so it is not a real shop. The only thing sent out is the pincode you type, which goes to the India Post pincode API. If you clear the browser data, the cart, accounts and orders will be gone.
+## Promotional Codes
+
+The following promo codes are available during checkout:
+
+| Promo Code | Discount |
+|---|---|
+| `VOLTIX10` | 10% off |
+| `WELCOME500` | ₹500 off on orders above ₹5,000 |
+| `FREESHIP` | Free shipping |
+
+### Shipping Charges
+
+- Orders above ₹1,999 qualify for free shipping.
+- Orders below ₹1,999 have a shipping charge of ₹99.
+
+## Adding a New Product
+
+Products can be added directly through the JSON catalogue.
+
+1. Add the product image to `public/images`.
+2. Open `public/api/products.json`.
+3. Copy an existing product object.
+4. Update its ID, name, price, stock, and other product details.
+5. Add the image filename to the product's `images` array.
+6. Save the file.
+
+The new product will automatically become available in the product catalogue.
+
+## Contributing
+
+Contributions and suggestions are welcome!
+
+If you would like to improve Voltix or add something new, you can contribute by following these steps:
+
+1. Fork this repository.
+2. Create a new branch for your changes.
+3. Make your changes while following the existing project structure and coding style.
+4. Test your changes to ensure everything works correctly.
+5. Commit and push your changes.
+6. Open a Pull Request explaining what you changed and why.
+
+Please keep contributions relevant to the project and avoid introducing unnecessary dependencies or breaking existing functionality.
+
+You can also report bugs, suggest new features, or share ideas through GitHub Issues.
+
+## Important Note
+
+Voltix is a college project developed for educational purposes. It is not a real e-commerce store.
+
+There is no dedicated backend or real payment gateway. User accounts, cart items, wishlists, and orders are stored in the browser using `localStorage`.
+
+The only external information request made by the application is the pincode lookup, which sends the entered pincode to the India Post Pincode API.
+
+Clearing browser data or localStorage will remove the information saved by the application.
+
+---
+
+**Built with React as part of the Front End Engineering course at Chitkara University.**
